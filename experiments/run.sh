@@ -4,7 +4,7 @@
 #
 # 当前（框架阶段）支持的参数：
 #   --deps-only   只检查/安装依赖后退出
-#   --quick       默认。检查/安装依赖，构建 baseline，并运行正确性冒烟检查
+#   --quick       默认。检查/安装依赖；src/ 中有源码时再构建并运行冒烟检查
 #   -h, --help    显示帮助
 #
 # 完整实验（cachegrind、墙钟时间、Config A/B、结果写入 results.csv）会在
@@ -27,7 +27,7 @@ usage() {
     cat <<'EOF'
 用法: bash experiments/run.sh [--quick | --deps-only | -h]
 
-  --quick       检查环境、自动安装缺失依赖、编译并运行 baseline 冒烟检查（默认）
+  --quick       检查环境、自动安装缺失依赖；src/ 中有源码时再编译并冒烟检查（默认）
   --deps-only   只检查环境并自动安装缺失依赖
   -h, --help    显示本帮助
 
@@ -139,6 +139,12 @@ build_baseline() {
 }
 
 run_quick() {
+    if [[ ! -f "$LAB/kernels.c" || ! -f "$DERICHE_DIR/deriche.c" ]]; then
+        log "src/ 中尚无完整源码（缺少 perflab 或 Deriche），跳过编译与冒烟检查。"
+        log "将源码放入 src/ 后重新运行本脚本。"
+        return 0
+    fi
+
     build_baseline
 
     log "运行 perflab 内置正确性检查（只检查 rotate / smooth 和计时）..."
@@ -165,7 +171,7 @@ run_quick() {
   - perflab 内置正确性检查与 Deriche 试运行
 
 接下来由团队按分工接入:
-  - 舒怡轩: 在 src/perflab/kernels.c 与 src/polybench/.../deriche.c 实现优化
+  - 舒怡轩: 在 src/ 导入或实现优化代码
   - 温知棉: baseline 手算/cachegrind、正确性测试、Config B 与结果图表
   - 丁胡斌: 扩展本脚本的完整实验模式、汇总完整数据与报告
 EOF
