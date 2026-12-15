@@ -164,7 +164,7 @@ run_quick() {
   - perflab / Deriche baseline 编译
   - perflab 内置正确性检查与 Deriche 试运行
 
-接下来由团队按 docs/plan.md 的分工接入:
+接下来由团队按分工接入:
   - 舒怡轩: 在 src/perflab/kernels.c 与 src/polybench/.../deriche.c 实现优化
   - 温知棉: baseline 手算/cachegrind、正确性测试、Config B 与结果图表
   - 丁胡斌: 扩展本脚本的完整实验模式、汇总完整数据与报告
