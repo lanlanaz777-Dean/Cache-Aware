@@ -1,0 +1,9 @@
+# 统一文本文件的换行符为 LF；二进制文件不做转换。
+* text=auto eol=lf
+
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
