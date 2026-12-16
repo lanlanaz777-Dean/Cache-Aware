@@ -67,7 +67,9 @@ static
 void kernel_deriche(int w, int h, DATA_TYPE alpha,
        DATA_TYPE POLYBENCH_2D(imgIn, W, H, w, h),
        DATA_TYPE POLYBENCH_2D(imgOut, W, H, w, h),
-       DATA_TYPE POLYBENCH_2D(y1, W, H, w, h)) {
+       DATA_TYPE POLYBENCH_2D(y1, W, H, w, h),
+       DATA_TYPE POLYBENCH_2D(y2, W, H, w, h)) {
+    (void)y2;
 
     DATA_TYPE k;
     DATA_TYPE a1, a2, a3, a4, a5, a6, a7, a8;
@@ -195,10 +197,8 @@ void kernel_deriche(int w, int h, DATA_TYPE alpha,
 }
 
 
-/*
-
 static
-void kernel_deriche(int w, int h, DATA_TYPE alpha,
+void naive_kernel_deriche(int w, int h, DATA_TYPE alpha,
        DATA_TYPE POLYBENCH_2D(imgIn, W, H, w, h),
        DATA_TYPE POLYBENCH_2D(imgOut, W, H, w, h),
        DATA_TYPE POLYBENCH_2D(y1, W, H, w, h),
@@ -287,7 +287,26 @@ void kernel_deriche(int w, int h, DATA_TYPE alpha,
 
 #pragma endscop
 }
-*/
+
+typedef void (*deriche_func)(int w, int h, DATA_TYPE alpha,
+       DATA_TYPE POLYBENCH_2D(imgIn, W, H, w, h),
+       DATA_TYPE POLYBENCH_2D(imgOut, W, H, w, h),
+       DATA_TYPE POLYBENCH_2D(y1, W, H, w, h),
+       DATA_TYPE POLYBENCH_2D(y2, W, H, w, h));
+
+static deriche_func deriche_functions[2];
+static int deriche_count;
+
+static void add_deriche_function(deriche_func f)
+{
+  deriche_functions[deriche_count++] = f;
+}
+
+static void register_deriche_functions(void)
+{
+  add_deriche_function(&naive_kernel_deriche);
+  add_deriche_function(&kernel_deriche);
+}
 
 int main(int argc, char** argv)
 {
@@ -307,32 +326,28 @@ int main(int argc, char** argv)
   POLYBENCH_2D_ARRAY_DECL(imgIn, DATA_TYPE, W, H, w, h);
   POLYBENCH_2D_ARRAY_DECL(imgOut, DATA_TYPE, W, H, w, h);
   POLYBENCH_2D_ARRAY_DECL(y1, DATA_TYPE, W, H, w, h);
-  /* POLYBENCH_2D_ARRAY_DECL(y2, DATA_TYPE, W, H, w, h); */
+  POLYBENCH_2D_ARRAY_DECL(y2, DATA_TYPE, W, H, w, h);
 
 
   /* Initialize array(s). */
   init_array (w, h, &alpha, POLYBENCH_ARRAY(imgIn), POLYBENCH_ARRAY(imgOut));
 
-  /* Start timer. */
-  polybench_start_instruments;
-
-  /* Run kernel. */
-  /* kernel_deriche (w, h, alpha, POLYBENCH_ARRAY(imgIn), POLYBENCH_ARRAY(imgOut), POLYBENCH_ARRAY(y1), POLYBENCH_ARRAY(y2)); */
-  kernel_deriche (w, h, alpha, POLYBENCH_ARRAY(imgIn), POLYBENCH_ARRAY(imgOut), POLYBENCH_ARRAY(y1));
-
-  /* Stop and print timer. */
-  polybench_stop_instruments;
-  polybench_print_instruments;
-
-  /* Prevent dead-code elimination. All live-out data must be printed
-     by the function call in argument. */
-  polybench_prevent_dce(print_array(w, h, POLYBENCH_ARRAY(imgOut)));
+  register_deriche_functions();
+  for (int i = 0; i < deriche_count; ++i) {
+    polybench_start_instruments;
+    deriche_functions[i](w, h, alpha, POLYBENCH_ARRAY(imgIn),
+                         POLYBENCH_ARRAY(imgOut), POLYBENCH_ARRAY(y1),
+                         POLYBENCH_ARRAY(y2));
+    polybench_stop_instruments;
+    polybench_print_instruments;
+    polybench_prevent_dce(print_array(w, h, POLYBENCH_ARRAY(imgOut)));
+  }
 
   /* Be clean. */
   POLYBENCH_FREE_ARRAY(imgIn);
   POLYBENCH_FREE_ARRAY(imgOut);
   POLYBENCH_FREE_ARRAY(y1);
-  /* POLYBENCH_FREE_ARRAY(y2); */
+  POLYBENCH_FREE_ARRAY(y2);
 
   return 0;
 }
