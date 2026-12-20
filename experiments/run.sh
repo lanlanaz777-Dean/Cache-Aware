@@ -2,13 +2,10 @@
 #
 # Cache-Aware 课程项目一键脚本
 #
-# 当前（框架阶段）支持的参数：
-#   --deps-only   只检查/安装依赖后退出
-#   --quick       默认。检查/安装依赖；src/ 中有源码时再构建并运行冒烟检查
-#   -h, --help    显示帮助
-#
-# 完整实验（cachegrind、墙钟时间、Config A/B、结果写入 results.csv）会在
-# 优化实现与正确性测试接入后扩展；当前版本只验证仓库和工具链可用。
+#   --full（默认）  检查/安装依赖，运行正确性测试，再运行主实验并追加 results.csv
+#   --quick        只检查/安装依赖并运行正确性测试
+#   --deps-only    只检查/安装依赖
+#   -h, --help     显示帮助
 #
 set -euo pipefail
 
@@ -17,31 +14,31 @@ LAB="$ROOT/src/perflab"
 POLYBENCH="$ROOT/src/polybench/polybench-c-4.2.1-beta"
 UTIL="$POLYBENCH/utilities"
 DERICHE_DIR="$POLYBENCH/medley/deriche"
-QUICK_BUILD="$ROOT/build/quick"
 
 log()  { printf '[run.sh] %s\n' "$*"; }
-warn() { printf '[run.sh] WARNING: %s\n' "$*" >&2; }
 die()  { printf '[run.sh] ERROR: %s\n' "$*" >&2; exit 1; }
 
 usage() {
     cat <<'EOF'
-用法: bash experiments/run.sh [--quick | --deps-only | -h]
+用法: bash experiments/run.sh [--full | --quick | --deps-only | -h]
 
-  --quick       检查环境、自动安装缺失依赖；src/ 中有源码时再编译并冒烟检查（默认）
+  --full        默认。检查/安装依赖，运行正确性测试，再运行主实验并追加 results.csv
+  --quick       检查/安装依赖并运行正确性测试，不运行 cachegrind/计时批处理
   --deps-only   只检查环境并自动安装缺失依赖
   -h, --help    显示本帮助
 
-依赖: build-essential gcc-multilib valgrind git python3
+依赖: build-essential gcc-multilib valgrind git python3 util-linux
 平台: x86-64 的 WSL2 或 Ubuntu 22.04/24.04
 EOF
 }
 
-MODE="quick"
-case "${1:---quick}" in
-    --quick|quick)      MODE="quick" ;;
-    --deps-only|deps)   MODE="deps" ;;
-    -h|--help)          usage; exit 0 ;;
-    *)                  usage >&2; die "未知参数: $1" ;;
+MODE="full"
+case "${1:---full}" in
+    --full|full)              MODE="full" ;;
+    --quick|quick)            MODE="quick" ;;
+    --deps-only|deps)         MODE="deps" ;;
+    -h|--help)                usage; exit 0 ;;
+    *)                        usage >&2; die "未知参数: $1" ;;
 esac
 if (( $# > 1 )); then
     usage >&2
@@ -89,7 +86,7 @@ can_build_m32() {
 }
 
 ensure_dependencies() {
-    local packages=(build-essential valgrind git python3 gcc-multilib)
+    local packages=(build-essential valgrind git python3 gcc-multilib util-linux)
     local missing=()
     local pkg
 
@@ -111,7 +108,7 @@ ensure_dependencies() {
         log "基础依赖已安装"
     fi
 
-    for pkg in gcc make objdump valgrind git python3; do
+    for pkg in gcc make objdump valgrind git python3 taskset; do
         command -v "$pkg" >/dev/null 2>&1 || die "安装后仍找不到命令: $pkg"
     done
 
@@ -124,59 +121,6 @@ ensure_dependencies() {
     log "工具链检查通过（gcc -m32 可用）"
 }
 
-build_baseline() {
-    mkdir -p "$QUICK_BUILD"
-
-    log "编译 perflab baseline（-m32 -O2）..."
-    gcc -O2 -m32 -g -Wall -I "$LAB" \
-        "$LAB/driver.c" "$LAB/fcyc.c" "$LAB/clock.c" "$LAB/kernels.c" \
-        -lm -o "$QUICK_BUILD/perflab_driver"
-
-    log "编译 Deriche baseline（MINI_DATASET，-O2）..."
-    gcc -O2 -g -DMINI_DATASET -I "$UTIL" -I "$DERICHE_DIR" \
-        "$UTIL/polybench.c" "$DERICHE_DIR/deriche.c" \
-        -lm -o "$QUICK_BUILD/deriche_mini"
-}
-
-run_quick() {
-    if [[ ! -f "$LAB/kernels.c" || ! -f "$DERICHE_DIR/deriche.c" ]]; then
-        log "src/ 中尚无完整源码（缺少 perflab 或 Deriche），跳过编译与冒烟检查。"
-        log "将源码放入 src/ 后重新运行本脚本。"
-        return 0
-    fi
-
-    build_baseline
-
-    log "运行 perflab 内置正确性检查（只检查 rotate / smooth 和计时）..."
-    local driver_log="$QUICK_BUILD/perflab_driver.log"
-    set +e
-    "$QUICK_BUILD/perflab_driver" -g >"$driver_log" 2>&1
-    local rc=$?
-    set -e
-    if (( rc != 0 )) || grep -qi "failed correctness check" "$driver_log"; then
-        tail -n 40 "$driver_log" >&2 || true
-        die "perflab 内置正确性检查失败，完整日志: $driver_log"
-    fi
-    log "perflab 检查通过；日志: $driver_log"
-
-    log "试运行 Deriche baseline（MINI）..."
-    "$QUICK_BUILD/deriche_mini" >/dev/null
-
-    log "冒烟检查全部通过。"
-    cat <<EOF
-
-当前为仓库框架阶段，已完成:
-  - 环境检测与缺失依赖自动安装
-  - perflab / Deriche baseline 编译
-  - perflab 内置正确性检查与 Deriche 试运行
-
-接下来由团队按分工接入:
-  - 舒怡轩: 在 src/ 导入或实现优化代码
-  - 温知棉: baseline 手算/cachegrind、正确性测试、Config B 与结果图表
-  - 丁胡斌: 扩展本脚本的完整实验模式、汇总完整数据与报告
-EOF
-}
-
 check_platform
 ensure_dependencies
 
@@ -185,4 +129,18 @@ if [[ "$MODE" == "deps" ]]; then
     exit 0
 fi
 
-run_quick
+if [[ ! -f "$LAB/kernels.c" || ! -f "$DERICHE_DIR/deriche.c" ]]; then
+    die "src/ 中缺少 kernels.c 或 deriche.c；请先把正确源码放入 src/。"
+fi
+
+log "运行正确性测试 ..."
+bash "$ROOT/tests/run.sh"
+
+if [[ "$MODE" == "quick" ]]; then
+    log "快速验证完成。"
+    exit 0
+fi
+
+log "运行主实验（Config A/B + 墙钟计时），结果会追加到 experiments/results.csv ..."
+bash "$ROOT/experiments/run_benchmark.sh"
+log "主实验完成。"
