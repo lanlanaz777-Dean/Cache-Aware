@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" style="font-variant-numeric:tabular-nums"><title>手算与实测的缓存缺失次数</title>
+<rect x="0" y="0" width="1600" height="900" fill="white" rx="0"/>
+<rect x="68" y="47" width="33" height="7" fill="#007D76" rx="0"/>
+<text x="118" y="58" font-size="20" fill="#007D76" font-weight="700" text-anchor="start" letter-spacing="1.7">FIGURE 01</text>
+<line x1="265" y1="40" x2="265" y2="62" stroke="#B9C8D0" stroke-width="2" stroke-dasharray="none"/>
+<text x="288" y="58" font-size="20" fill="#4C6275" font-weight="700" text-anchor="start" letter-spacing="1.5">CACHE-AWARE</text>
+<text x="1532" y="58" font-size="19" fill="#4C6275" font-weight="700" text-anchor="end" letter-spacing="1.1">CACHEGRIND   /   CONFIG A</text>
+<text x="66" y="130" font-size="49" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">手算与实测的缓存缺失次数</text>
+<text x="69" y="180" font-size="24" fill="#4C6275" font-weight="400" text-anchor="start" letter-spacing="0">Rotate 统计完整调用，Deriche 只统计基线的第一次列扫描。</text>
+<line x1="68" y1="215" x2="1532" y2="215" stroke="#BFCFD7" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="68" y="260" font-size="22" fill="#4C6275" font-weight="700" text-anchor="start" letter-spacing="0">算法与规模</text>
+<text x="405" y="260" font-size="22" fill="#4C6275" font-weight="700" text-anchor="start" letter-spacing="0">缓存</text>
+<text x="678" y="260" font-size="22" fill="#4C6275" font-weight="700" text-anchor="end" letter-spacing="0">手算值</text>
+<text x="895" y="260" font-size="22" fill="#4C6275" font-weight="700" text-anchor="end" letter-spacing="0">实测值</text>
+<text x="972" y="260" font-size="22" fill="#4C6275" font-weight="700" text-anchor="start" letter-spacing="0">相对误差</text>
+<text x="1412" y="260" font-size="19" fill="#4C6275" font-weight="400" text-anchor="end" letter-spacing="0">100%</text>
+<line x1="68" y1="279" x2="1532" y2="279" stroke="#DCE5EB" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="68" y="328" font-size="28" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">Rotate</text>
+<text x="68" y="361" font-size="22" fill="#4C6275" font-weight="400" text-anchor="start" letter-spacing="0">32 × 32</text>
+<rect x="405" y="304" width="6" height="20" fill="#385C9A" rx="0"/>
+<text x="424" y="322" font-size="23" fill="#385C9A" font-weight="700" text-anchor="start" letter-spacing="0">D1</text>
+<text x="678" y="322" font-size="25" fill="#18334B" font-weight="400" text-anchor="end" letter-spacing="0">192</text>
+<text x="895" y="322" font-size="25" fill="#122B42" font-weight="700" text-anchor="end" letter-spacing="0">198</text>
+<rect x="972" y="305" width="440" height="18" fill="#F0F5F8" rx="0"/>
+<rect x="972" y="305" width="13.750000000000002" height="18" fill="#385C9A" rx="0"/>
+<text x="1532" y="322" font-size="23" fill="#18334B" font-weight="700" text-anchor="end" letter-spacing="0">3.13%</text>
+<rect x="405" y="349" width="6" height="20" fill="#007D76" rx="0"/>
+<text x="424" y="367" font-size="23" fill="#007D76" font-weight="700" text-anchor="start" letter-spacing="0">LLd</text>
+<text x="678" y="367" font-size="25" fill="#18334B" font-weight="400" text-anchor="end" letter-spacing="0">192</text>
+<text x="895" y="367" font-size="25" fill="#122B42" font-weight="700" text-anchor="end" letter-spacing="0">198</text>
+<rect x="972" y="350" width="440" height="18" fill="#F0F5F8" rx="0"/>
+<rect x="972" y="350" width="13.750000000000002" height="18" fill="#007D76" rx="0"/>
+<text x="1532" y="367" font-size="23" fill="#18334B" font-weight="700" text-anchor="end" letter-spacing="0">3.13%</text>
+<line x1="68" y1="394" x2="1532" y2="394" stroke="#DCE5EB" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="68" y="443" font-size="28" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">Rotate</text>
+<text x="68" y="476" font-size="22" fill="#4C6275" font-weight="400" text-anchor="start" letter-spacing="0">1032 × 1032</text>
+<rect x="405" y="419" width="6" height="20" fill="#385C9A" rx="0"/>
+<text x="424" y="437" font-size="23" fill="#385C9A" font-weight="700" text-anchor="start" letter-spacing="0">D1</text>
+<text x="678" y="437" font-size="25" fill="#18334B" font-weight="400" text-anchor="end" letter-spacing="0">1,164,870</text>
+<text x="895" y="437" font-size="25" fill="#122B42" font-weight="700" text-anchor="end" letter-spacing="0">1,198,158</text>
+<rect x="972" y="420" width="440" height="18" fill="#F0F5F8" rx="0"/>
+<rect x="972" y="420" width="12.573694918746298" height="18" fill="#385C9A" rx="0"/>
+<text x="1532" y="437" font-size="23" fill="#18334B" font-weight="700" text-anchor="end" letter-spacing="0">2.86%</text>
+<rect x="405" y="464" width="6" height="20" fill="#007D76" rx="0"/>
+<text x="424" y="482" font-size="23" fill="#007D76" font-weight="700" text-anchor="start" letter-spacing="0">LLd</text>
+<text x="678" y="482" font-size="25" fill="#18334B" font-weight="400" text-anchor="end" letter-spacing="0">199,692</text>
+<text x="895" y="482" font-size="25" fill="#122B42" font-weight="700" text-anchor="end" letter-spacing="0">200,472</text>
+<rect x="972" y="465" width="440" height="18" fill="#F0F5F8" rx="0"/>
+<rect x="972" y="465" width="1.7186467159425516" height="18" fill="#007D76" rx="0"/>
+<text x="1532" y="482" font-size="23" fill="#18334B" font-weight="700" text-anchor="end" letter-spacing="0">0.39%</text>
+<line x1="68" y1="509" x2="1532" y2="509" stroke="#DCE5EB" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="68" y="558" font-size="28" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">Deriche</text>
+<text x="68" y="591" font-size="22" fill="#4C6275" font-weight="400" text-anchor="start" letter-spacing="0">32 × 32</text>
+<rect x="405" y="534" width="6" height="20" fill="#385C9A" rx="0"/>
+<text x="424" y="552" font-size="23" fill="#385C9A" font-weight="700" text-anchor="start" letter-spacing="0">D1</text>
+<text x="678" y="552" font-size="25" fill="#18334B" font-weight="400" text-anchor="end" letter-spacing="0">128</text>
+<text x="895" y="552" font-size="25" fill="#122B42" font-weight="700" text-anchor="end" letter-spacing="0">0</text>
+<rect x="972" y="535" width="440" height="18" fill="#F0F5F8" rx="0"/>
+<rect x="972" y="535" width="440.00000000000006" height="18" fill="#385C9A" rx="0"/>
+<text x="1532" y="552" font-size="23" fill="#18334B" font-weight="700" text-anchor="end" letter-spacing="0">100.00%</text>
+<rect x="405" y="579" width="6" height="20" fill="#007D76" rx="0"/>
+<text x="424" y="597" font-size="23" fill="#007D76" font-weight="700" text-anchor="start" letter-spacing="0">LLd</text>
+<text x="678" y="597" font-size="25" fill="#18334B" font-weight="400" text-anchor="end" letter-spacing="0">128</text>
+<text x="895" y="597" font-size="25" fill="#122B42" font-weight="700" text-anchor="end" letter-spacing="0">0</text>
+<rect x="972" y="580" width="440" height="18" fill="#F0F5F8" rx="0"/>
+<rect x="972" y="580" width="440.00000000000006" height="18" fill="#007D76" rx="0"/>
+<text x="1532" y="597" font-size="23" fill="#18334B" font-weight="700" text-anchor="end" letter-spacing="0">100.00%</text>
+<line x1="68" y1="624" x2="1532" y2="624" stroke="#DCE5EB" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="68" y="673" font-size="28" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">Deriche</text>
+<text x="68" y="706" font-size="22" fill="#4C6275" font-weight="400" text-anchor="start" letter-spacing="0">1024 × 1032</text>
+<rect x="405" y="649" width="6" height="20" fill="#385C9A" rx="0"/>
+<text x="424" y="667" font-size="23" fill="#385C9A" font-weight="700" text-anchor="start" letter-spacing="0">D1</text>
+<text x="678" y="667" font-size="25" fill="#18334B" font-weight="400" text-anchor="end" letter-spacing="0">2,113,536</text>
+<text x="895" y="667" font-size="25" fill="#122B42" font-weight="700" text-anchor="end" letter-spacing="0">2,113,536</text>
+<rect x="972" y="650" width="440" height="18" fill="#F0F5F8" rx="0"/>
+<text x="1532" y="667" font-size="23" fill="#18334B" font-weight="700" text-anchor="end" letter-spacing="0">0.00%</text>
+<rect x="405" y="694" width="6" height="20" fill="#007D76" rx="0"/>
+<text x="424" y="712" font-size="23" fill="#007D76" font-weight="700" text-anchor="start" letter-spacing="0">LLd</text>
+<text x="678" y="712" font-size="25" fill="#18334B" font-weight="400" text-anchor="end" letter-spacing="0">132,096</text>
+<text x="895" y="712" font-size="25" fill="#122B42" font-weight="700" text-anchor="end" letter-spacing="0">85,110</text>
+<rect x="972" y="695" width="440" height="18" fill="#F0F5F8" rx="0"/>
+<rect x="972" y="695" width="156.5061773255814" height="18" fill="#007D76" rx="0"/>
+<text x="1532" y="712" font-size="23" fill="#18334B" font-weight="700" text-anchor="end" letter-spacing="0">35.57%</text>
+<line x1="68" y1="755" x2="1532" y2="755" stroke="#BFCFD7" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="68" y="790" width="6" height="68" fill="#007D76" rx="0"/>
+<text x="94" y="811" font-size="26" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">Deriche 小图的列扫描开始前，所需数据已在缓存中，因此实测缺失为 0。</text>
+<text x="94" y="854" font-size="21" fill="#4C6275" font-weight="400" text-anchor="start" letter-spacing="0">手算假设冷缓存。相对误差 = |实测值 − 手算值| ÷ 手算值。LLd 仅统计末级缓存的数据缺失。</text>
+</svg>

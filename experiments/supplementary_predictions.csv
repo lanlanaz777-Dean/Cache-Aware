@@ -1,0 +1,6 @@
+experiment,kernel,scope,prediction,reason
+R1,rotate,512x512 and 544x544,optimized D1 misses decrease by at least 50% at both sizes,16x16 tiles shorten reuse distance and permit contiguous stores
+R2,smooth,512x512 and 544x544,optimized Dr+Dw falls by at least 50% and absolute D1 miss change stays below 5% at both sizes,sliding column sums reuse overlapping input while touching the same images
+R3,deriche,512x512 and 512x544,optimized D1 misses fall by at least 30% at both sizes,32-column groups use nearby floats before moving to another row
+R4,deriche,512x512 and 512x544,optimized LL data misses fall by at least 15% at both sizes,fused reverse and output stages avoid a full y2 stream while local buffers add some traffic
+R5,deriche,512x512 vs 512x544,baseline first column pass D1 misses per element are greater at H=512 than H=544,2048-byte stride visits only two D1 sets while 2176-byte stride visits 32

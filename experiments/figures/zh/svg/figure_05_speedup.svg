@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" style="font-variant-numeric:tabular-nums"><title>三个算法的实际加速比</title>
+<rect x="0" y="0" width="1600" height="900" fill="white" rx="0"/>
+<rect x="68" y="47" width="33" height="7" fill="#007D76" rx="0"/>
+<text x="118" y="58" font-size="20" fill="#007D76" font-weight="700" text-anchor="start" letter-spacing="1.7">FIGURE 05</text>
+<line x1="265" y1="40" x2="265" y2="62" stroke="#B9C8D0" stroke-width="2" stroke-dasharray="none"/>
+<text x="288" y="58" font-size="20" fill="#4C6275" font-weight="700" text-anchor="start" letter-spacing="1.5">CACHE-AWARE</text>
+<text x="1532" y="58" font-size="19" fill="#4C6275" font-weight="700" text-anchor="end" letter-spacing="1.1">NATIVE TIMING   /   GCC -O2</text>
+<text x="66" y="130" font-size="49" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">三个算法的实际加速比</text>
+<text x="69" y="180" font-size="24" fill="#4C6275" font-weight="400" text-anchor="start" letter-spacing="0">基线时间 ÷ 优化版时间。高于 1× 表示优化后更快。</text>
+<rect x="1144" y="160" width="22" height="22" fill="#385C9A" rx="3"/>
+<text x="1178" y="180" font-size="23" fill="#18334B" font-weight="700" text-anchor="start" letter-spacing="0">小规模</text>
+<rect x="1341" y="160" width="22" height="22" fill="#007D76" rx="3"/>
+<text x="1375" y="180" font-size="23" fill="#18334B" font-weight="700" text-anchor="start" letter-spacing="0">大规模</text>
+<line x1="68" y1="215" x2="1532" y2="215" stroke="#BFCFD7" stroke-width="1.7" stroke-dasharray="none"/>
+<line x1="285" y1="290" x2="285" y2="673" stroke="#DCE5EB" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="285" y="712" font-size="22" fill="#4C6275" font-weight="400" text-anchor="middle" letter-spacing="0">0×</text>
+<line x1="476" y1="290" x2="476" y2="673" stroke="#B65522" stroke-width="2.4" stroke-dasharray="7 6"/>
+<text x="476" y="712" font-size="22" fill="#B65522" font-weight="700" text-anchor="middle" letter-spacing="0">1×</text>
+<line x1="667" y1="290" x2="667" y2="673" stroke="#DCE5EB" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="667" y="712" font-size="22" fill="#4C6275" font-weight="400" text-anchor="middle" letter-spacing="0">2×</text>
+<line x1="858" y1="290" x2="858" y2="673" stroke="#DCE5EB" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="858" y="712" font-size="22" fill="#4C6275" font-weight="400" text-anchor="middle" letter-spacing="0">3×</text>
+<line x1="1049" y1="290" x2="1049" y2="673" stroke="#DCE5EB" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1049" y="712" font-size="22" fill="#4C6275" font-weight="400" text-anchor="middle" letter-spacing="0">4×</text>
+<line x1="1240" y1="290" x2="1240" y2="673" stroke="#DCE5EB" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1240" y="712" font-size="22" fill="#4C6275" font-weight="400" text-anchor="middle" letter-spacing="0">5×</text>
+<line x1="1431" y1="290" x2="1431" y2="673" stroke="#DCE5EB" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1431" y="712" font-size="22" fill="#4C6275" font-weight="400" text-anchor="middle" letter-spacing="0">6×</text>
+<text x="476" y="264" font-size="20" fill="#B65522" font-weight="700" text-anchor="middle" letter-spacing="0">1× 耗时相同</text>
+<text x="68" y="364" font-size="29" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">Rotate</text>
+<line x1="285" y1="355" x2="1490" y2="355" stroke="#DCE5EB" stroke-width="1" stroke-dasharray="none"/>
+<line x1="441.68856900000003" y1="355" x2="600.606299" y2="355" stroke="#A6BAC7" stroke-width="6" stroke-dasharray="none"/>
+<circle cx="441.68856900000003" cy="355" r="15" fill="white"/>
+<circle cx="441.68856900000003" cy="355" r="12" fill="#385C9A"/>
+<text x="427.68856900000003" y="330" font-size="27" fill="#385C9A" font-weight="700" text-anchor="middle" letter-spacing="0">0.82×</text>
+<circle cx="600.606299" cy="355" r="15" fill="white"/>
+<circle cx="600.606299" cy="355" r="12" fill="#007D76"/>
+<text x="600.606299" y="330" font-size="27" fill="#007D76" font-weight="700" text-anchor="middle" letter-spacing="0">1.65×</text>
+<text x="68" y="499" font-size="29" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">Smooth</text>
+<line x1="285" y1="490" x2="1490" y2="490" stroke="#DCE5EB" stroke-width="1" stroke-dasharray="none"/>
+<line x1="1024.608727" y1="490" x2="1425.1045940000001" y2="490" stroke="#A6BAC7" stroke-width="6" stroke-dasharray="none"/>
+<circle cx="1024.608727" cy="490" r="15" fill="white"/>
+<circle cx="1024.608727" cy="490" r="12" fill="#385C9A"/>
+<text x="1024.608727" y="465" font-size="27" fill="#385C9A" font-weight="700" text-anchor="middle" letter-spacing="0">3.87×</text>
+<circle cx="1425.1045940000001" cy="490" r="15" fill="white"/>
+<circle cx="1425.1045940000001" cy="490" r="12" fill="#007D76"/>
+<text x="1425.1045940000001" y="465" font-size="27" fill="#007D76" font-weight="700" text-anchor="middle" letter-spacing="0">5.97×</text>
+<text x="68" y="634" font-size="29" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">Deriche</text>
+<line x1="285" y1="625" x2="1490" y2="625" stroke="#DCE5EB" stroke-width="1" stroke-dasharray="none"/>
+<line x1="604.563819" y1="625" x2="670.650583" y2="625" stroke="#A6BAC7" stroke-width="6" stroke-dasharray="none"/>
+<circle cx="604.563819" cy="625" r="15" fill="white"/>
+<circle cx="604.563819" cy="625" r="12" fill="#385C9A"/>
+<text x="586.563819" y="600" font-size="27" fill="#385C9A" font-weight="700" text-anchor="middle" letter-spacing="0">1.67×</text>
+<circle cx="670.650583" cy="625" r="15" fill="white"/>
+<circle cx="670.650583" cy="625" r="12" fill="#007D76"/>
+<text x="688.650583" y="600" font-size="27" fill="#007D76" font-weight="700" text-anchor="middle" letter-spacing="0">2.02×</text>
+<line x1="68" y1="755" x2="1532" y2="755" stroke="#BFCFD7" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="68" y="790" width="6" height="68" fill="#007D76" rx="0"/>
+<text x="94" y="811" font-size="26" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">大图 Smooth 加速 5.97 倍，幅度最大。小图 Rotate 的加速比为 0.82，耗时增加约 22%。</text>
+<text x="94" y="854" font-size="21" fill="#4C6275" font-weight="400" text-anchor="start" letter-spacing="0">小规模均为 32 × 32。大规模的 Rotate 和 Smooth 为 1032 × 1032，Deriche 为 1024 × 1032。</text>
+</svg>

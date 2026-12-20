@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" style="font-variant-numeric:tabular-nums"><title>优化前后的末级缓存数据缺失</title>
+<rect x="0" y="0" width="1600" height="900" fill="white" rx="0"/>
+<rect x="68" y="47" width="33" height="7" fill="#007D76" rx="0"/>
+<text x="118" y="58" font-size="20" fill="#007D76" font-weight="700" text-anchor="start" letter-spacing="1.7">FIGURE 03</text>
+<line x1="265" y1="40" x2="265" y2="62" stroke="#B9C8D0" stroke-width="2" stroke-dasharray="none"/>
+<text x="288" y="58" font-size="20" fill="#4C6275" font-weight="700" text-anchor="start" letter-spacing="1.5">CACHE-AWARE</text>
+<text x="1532" y="58" font-size="19" fill="#4C6275" font-weight="700" text-anchor="end" letter-spacing="1.1">CACHEGRIND   /   CONFIG A</text>
+<text x="66" y="130" font-size="49" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">优化前后的末级缓存数据缺失</text>
+<text x="69" y="180" font-size="24" fill="#4C6275" font-weight="400" text-anchor="start" letter-spacing="0">LL 数据读缺失与写缺失之和，不含指令缺失。</text>
+<rect x="1144" y="160" width="22" height="22" fill="#385C9A" rx="3"/>
+<text x="1178" y="180" font-size="23" fill="#18334B" font-weight="700" text-anchor="start" letter-spacing="0">基线</text>
+<rect x="1341" y="160" width="22" height="22" fill="#007D76" rx="3"/>
+<text x="1375" y="180" font-size="23" fill="#18334B" font-weight="700" text-anchor="start" letter-spacing="0">优化版</text>
+<line x1="68" y1="215" x2="1532" y2="215" stroke="#BFCFD7" stroke-width="1.7" stroke-dasharray="none"/>
+<line x1="800" y1="246" x2="800" y2="716" stroke="#DCE5EB" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="68" y="271" font-size="30" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">小规模</text>
+<text x="760" y="270" font-size="22" fill="#4C6275" font-weight="700" text-anchor="end" letter-spacing="0">次</text>
+<line x1="205.0" y1="304" x2="205.0" y2="679" stroke="#AABDC9" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="205.0" y="715" font-size="20" fill="#4C6275" font-weight="400" text-anchor="middle" letter-spacing="0">0</text>
+<line x1="311.5" y1="304" x2="311.5" y2="679" stroke="#DCE5EB" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="311.5" y="715" font-size="20" fill="#4C6275" font-weight="400" text-anchor="middle" letter-spacing="0">80</text>
+<line x1="418.0" y1="304" x2="418.0" y2="679" stroke="#DCE5EB" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="418.0" y="715" font-size="20" fill="#4C6275" font-weight="400" text-anchor="middle" letter-spacing="0">160</text>
+<line x1="524.5" y1="304" x2="524.5" y2="679" stroke="#DCE5EB" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="524.5" y="715" font-size="20" fill="#4C6275" font-weight="400" text-anchor="middle" letter-spacing="0">240</text>
+<line x1="631.0" y1="304" x2="631.0" y2="679" stroke="#DCE5EB" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="631.0" y="715" font-size="20" fill="#4C6275" font-weight="400" text-anchor="middle" letter-spacing="0">320</text>
+<text x="68" y="372" font-size="25" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">Rotate</text>
+<rect x="205" y="331" width="263.5875" height="28" fill="#385C9A" rx="1.5"/>
+<rect x="477.5875" y="330" width="49" height="30" fill="white" rx="0"/>
+<text x="480.5875" y="353" font-size="23" fill="#385C9A" font-weight="700" text-anchor="start" letter-spacing="0">198</text>
+<rect x="205" y="371" width="264.91875" height="28" fill="#007D76" rx="1.5"/>
+<rect x="478.91875" y="370" width="49" height="30" fill="white" rx="0"/>
+<text x="481.91875" y="393" font-size="23" fill="#007D76" font-weight="700" text-anchor="start" letter-spacing="0">199</text>
+<text x="68" y="498" font-size="25" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">Smooth</text>
+<rect x="205" y="457" width="266.25" height="28" fill="#385C9A" rx="1.5"/>
+<rect x="480.25" y="456" width="49" height="30" fill="white" rx="0"/>
+<text x="483.25" y="479" font-size="23" fill="#385C9A" font-weight="700" text-anchor="start" letter-spacing="0">200</text>
+<rect x="205" y="497" width="267.58125" height="28" fill="#007D76" rx="1.5"/>
+<rect x="481.58125" y="496" width="49" height="30" fill="white" rx="0"/>
+<text x="484.58125" y="519" font-size="23" fill="#007D76" font-weight="700" text-anchor="start" letter-spacing="0">201</text>
+<text x="68" y="624" font-size="25" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">Deriche</text>
+<rect x="205" y="583" width="366.09375" height="28" fill="#385C9A" rx="1.5"/>
+<rect x="580.09375" y="582" width="49" height="30" fill="white" rx="0"/>
+<text x="583.09375" y="605" font-size="23" fill="#385C9A" font-weight="700" text-anchor="start" letter-spacing="0">275</text>
+<rect x="205" y="623" width="386.0625" height="28" fill="#007D76" rx="1.5"/>
+<rect x="600.0625" y="622" width="49" height="30" fill="white" rx="0"/>
+<text x="603.0625" y="645" font-size="23" fill="#007D76" font-weight="700" text-anchor="start" letter-spacing="0">290</text>
+<text x="840" y="271" font-size="30" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">大规模</text>
+<text x="1532" y="270" font-size="22" fill="#4C6275" font-weight="700" text-anchor="end" letter-spacing="0">次</text>
+<line x1="977.0" y1="304" x2="977.0" y2="679" stroke="#AABDC9" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="977.0" y="715" font-size="20" fill="#4C6275" font-weight="400" text-anchor="middle" letter-spacing="0">0</text>
+<line x1="1083.5" y1="304" x2="1083.5" y2="679" stroke="#DCE5EB" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1083.5" y="715" font-size="20" fill="#4C6275" font-weight="400" text-anchor="middle" letter-spacing="0">200k</text>
+<line x1="1190.0" y1="304" x2="1190.0" y2="679" stroke="#DCE5EB" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1190.0" y="715" font-size="20" fill="#4C6275" font-weight="400" text-anchor="middle" letter-spacing="0">400k</text>
+<line x1="1296.5" y1="304" x2="1296.5" y2="679" stroke="#DCE5EB" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1296.5" y="715" font-size="20" fill="#4C6275" font-weight="400" text-anchor="middle" letter-spacing="0">600k</text>
+<line x1="1403.0" y1="304" x2="1403.0" y2="679" stroke="#DCE5EB" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1403.0" y="715" font-size="20" fill="#4C6275" font-weight="400" text-anchor="middle" letter-spacing="0">800k</text>
+<text x="840" y="372" font-size="25" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">Rotate</text>
+<rect x="977" y="331" width="106.75134000000003" height="28" fill="#385C9A" rx="1.5"/>
+<rect x="1092.75134" y="330" width="97.6" height="30" fill="white" rx="0"/>
+<text x="1095.75134" y="353" font-size="23" fill="#385C9A" font-weight="700" text-anchor="start" letter-spacing="0">200,472</text>
+<rect x="977" y="371" width="106.75187249999999" height="28" fill="#007D76" rx="1.5"/>
+<rect x="1092.7518725" y="370" width="97.6" height="30" fill="white" rx="0"/>
+<text x="1095.7518725" y="393" font-size="23" fill="#007D76" font-weight="700" text-anchor="start" letter-spacing="0">200,473</text>
+<text x="840" y="498" font-size="25" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">Smooth</text>
+<rect x="977" y="457" width="106.34078249999993" height="28" fill="#385C9A" rx="1.5"/>
+<rect x="1092.3407825" y="456" width="97.6" height="30" fill="white" rx="0"/>
+<text x="1095.3407825" y="479" font-size="23" fill="#385C9A" font-weight="700" text-anchor="start" letter-spacing="0">199,701</text>
+<rect x="977" y="497" width="106.3413149999999" height="28" fill="#007D76" rx="1.5"/>
+<rect x="1092.341315" y="496" width="97.6" height="30" fill="white" rx="0"/>
+<text x="1095.341315" y="519" font-size="23" fill="#007D76" font-weight="700" text-anchor="start" letter-spacing="0">199,702</text>
+<text x="840" y="624" font-size="25" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">Deriche</text>
+<rect x="977" y="583" width="382.600185" height="28" fill="#385C9A" rx="1.5"/>
+<rect x="1368.600185" y="582" width="97.6" height="30" fill="white" rx="0"/>
+<text x="1371.600185" y="605" font-size="23" fill="#385C9A" font-weight="700" text-anchor="start" letter-spacing="0">718,498</text>
+<rect x="977" y="623" width="110.02355250000005" height="28" fill="#007D76" rx="1.5"/>
+<rect x="1096.0235525" y="622" width="97.6" height="30" fill="white" rx="0"/>
+<text x="1099.0235525" y="645" font-size="23" fill="#007D76" font-weight="700" text-anchor="start" letter-spacing="0">206,617</text>
+<line x1="68" y1="755" x2="1532" y2="755" stroke="#BFCFD7" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="68" y="790" width="6" height="68" fill="#007D76" rx="0"/>
+<text x="94" y="811" font-size="26" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">大图中，Deriche 的 LL 数据缺失减少 71.24%。Rotate 和 Smooth 各增加 1 次。</text>
+<text x="94" y="854" font-size="21" fill="#4C6275" font-weight="400" text-anchor="start" letter-spacing="0">小规模均为 32 × 32。大规模的 Rotate 和 Smooth 为 1032 × 1032，Deriche 为 1024 × 1032。</text>
+</svg>
