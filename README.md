@@ -2,7 +2,7 @@
 
 面向 Cache 的程序优化：改写 `rotate`、`smooth` 与 Deriche 的访存顺序和数据布局，在保证正确性的前提下减少 cache miss、缩短运行时间。
 
-- 团队：**milk_dragon**（队号待补）
+- 团队：**milk_dragon**（Group 6）
 - 成员：丁胡斌（dhb）、温知棉（wzm）、舒怡轩（syx）
 - 当前阶段：源码、正确性测试和主实验数据已进入仓库；报告与 Slides 仍待完成。
 
