@@ -86,6 +86,148 @@ bash experiments/run_objdump_analysis.sh  # 复现 -O2/-O3 反汇编检查
 run_id,timestamp,commit,round,config,kernel,variant,metric,size,dtype,value,unit,tool,notes
 ```
 
+## 演示时查看实验结果
+
+以下命令只读取 `experiments/results.csv`，不会重新运行实验。默认使用幻灯片对应的批次 `benchmark.zwWyb3FT`；要查看其他批次时，只改第一行的 `BATCH` 即可。
+
+字段含义：`accesses` 为 Config A 的 `Dr + Dw`；`D1`、`LLd` 是 Config A 下的 miss 数；`rate` 是 D1 miss rate；`median` 是本机实际运行时间的中位数；`speedup` 由两个版本的 `median` 计算。
+
+### 一次显示 Rotate / Smooth / Deriche
+
+```bash
+BATCH=benchmark.zwWyb3FT
+
+awk -F, -v batch="$BATCH" '
+  $1==batch && $5=="A" &&
+  (($6=="rotate" || $6=="smooth") && $9=="1032x1032" ||
+   $6=="deriche" && $9=="1024x1032") {
+    if ($8=="Dr" || $8=="Dw") access[$6 SUBSEP $7]+=$11;
+    if ($8=="D1_misses") d1[$6 SUBSEP $7]=$11;
+    if ($8=="LLd_misses") ll[$6 SUBSEP $7]=$11;
+    if ($8=="D1_miss_rate") rate[$6 SUBSEP $7]=$11;
+  }
+
+  $1==batch && $5=="native" &&
+  (($6=="rotate" || $6=="smooth") && $9=="1032x1032" ||
+   $6=="deriche" && $9=="1024x1032") &&
+  $8=="median_ms" {
+    time[$6 SUBSEP $7]=$11;
+  }
+
+  END {
+    for (k=1; k<=3; k++) {
+      kernel=(k==1 ? "rotate" : k==2 ? "smooth" : "deriche");
+      printf "\n%s\n", kernel;
+      for (i=1; i<=2; i++) {
+        v=(i==1 ? "baseline" : "optimized");
+        printf "  %-9s accesses=%d D1=%d LLd=%d rate=%.2f%% median=%s ms\n",
+               v, access[kernel SUBSEP v], d1[kernel SUBSEP v],
+               ll[kernel SUBSEP v], rate[kernel SUBSEP v],
+               time[kernel SUBSEP v];
+      }
+      printf "  speedup = %.2fx\n",
+             time[kernel SUBSEP "baseline"] / time[kernel SUBSEP "optimized"];
+    }
+  }' experiments/results.csv
+```
+
+示例输出（`benchmark.zwWyb3FT`）：
+
+```text
+rotate
+  baseline  accesses=4260109 D1=1198158 LLd=200472 rate=28.13% median=1.090137 ms
+  optimized accesses=4411571 D1=250848 LLd=200473 rate=5.69% median=0.659734 ms
+  speedup = 1.65x
+
+smooth
+  baseline  accesses=62794142 D1=199701 LLd=199701 rate=0.32% median=9.769467 ms
+  optimized accesses=12970992 D1=199702 LLd=199702 rate=1.54% median=1.636664 ms
+  speedup = 5.97x
+
+deriche
+  baseline  accesses=16908463 D1=4887508 LLd=718498 rate=28.91% median=9.197419 ms
+  optimized accesses=30010087 D1=2800948 LLd=206617 rate=9.33% median=4.555177 ms
+  speedup = 2.02x
+```
+
+### 只显示 Rotate
+
+```bash
+BATCH=benchmark.zwWyb3FT
+
+awk -F, -v batch="$BATCH" '
+  $1==batch && $5=="A" && $6=="rotate" && $9=="1032x1032" {
+    if ($8=="Dr" || $8=="Dw") access[$7]+=$11;
+    if ($8=="D1_misses") d1[$7]=$11;
+    if ($8=="LLd_misses") ll[$7]=$11;
+    if ($8=="D1_miss_rate") rate[$7]=$11;
+  }
+  $1==batch && $5=="native" && $6=="rotate" && $9=="1032x1032" && $8=="median_ms" {
+    time[$7]=$11;
+  }
+  END {
+    printf "\nrotate\n";
+    for (i=1; i<=2; i++) {
+      v=(i==1 ? "baseline" : "optimized");
+      printf "  %-9s accesses=%d D1=%d LLd=%d rate=%.2f%% median=%s ms\n",
+             v, access[v], d1[v], ll[v], rate[v], time[v];
+    }
+    printf "  speedup = %.2fx\n", time["baseline"] / time["optimized"];
+  }' experiments/results.csv
+```
+
+### 只显示 Smooth
+
+```bash
+BATCH=benchmark.zwWyb3FT
+
+awk -F, -v batch="$BATCH" '
+  $1==batch && $5=="A" && $6=="smooth" && $9=="1032x1032" {
+    if ($8=="Dr" || $8=="Dw") access[$7]+=$11;
+    if ($8=="D1_misses") d1[$7]=$11;
+    if ($8=="LLd_misses") ll[$7]=$11;
+    if ($8=="D1_miss_rate") rate[$7]=$11;
+  }
+  $1==batch && $5=="native" && $6=="smooth" && $9=="1032x1032" && $8=="median_ms" {
+    time[$7]=$11;
+  }
+  END {
+    printf "\nsmooth\n";
+    for (i=1; i<=2; i++) {
+      v=(i==1 ? "baseline" : "optimized");
+      printf "  %-9s accesses=%d D1=%d LLd=%d rate=%.2f%% median=%s ms\n",
+             v, access[v], d1[v], ll[v], rate[v], time[v];
+    }
+    printf "  speedup = %.2fx\n", time["baseline"] / time["optimized"];
+  }' experiments/results.csv
+```
+
+### 只显示 Deriche
+
+```bash
+BATCH=benchmark.zwWyb3FT
+
+awk -F, -v batch="$BATCH" '
+  $1==batch && $5=="A" && $6=="deriche" && $9=="1024x1032" {
+    if ($8=="Dr" || $8=="Dw") access[$7]+=$11;
+    if ($8=="D1_misses") d1[$7]=$11;
+    if ($8=="LLd_misses") ll[$7]=$11;
+    if ($8=="D1_miss_rate") rate[$7]=$11;
+  }
+  $1==batch && $5=="native" && $6=="deriche" && $9=="1024x1032" && $8=="median_ms" {
+    time[$7]=$11;
+  }
+  END {
+    printf "\nderiche\n";
+    for (i=1; i<=2; i++) {
+      v=(i==1 ? "baseline" : "optimized");
+      printf "  %-9s accesses=%d D1=%d LLd=%d rate=%.2f%% median=%s ms\n",
+             v, access[v], d1[v], ll[v], rate[v], time[v];
+    }
+    printf "  speedup = %.2fx\n", time["baseline"] / time["optimized"];
+  }' experiments/results.csv
+```
+
 ## Cache 配置
 
 - **Config A（课程固定）**：D1 = 32 KiB, 8-way, 64 B；LL = 8 MiB, 16-way, 64 B。
