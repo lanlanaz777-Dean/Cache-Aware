@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" style="font-variant-numeric:tabular-nums"><title>GCC -O2 与 -O3 的向量化对比</title>
+<rect x="0" y="0" width="1600" height="900" fill="white" rx="0"/>
+<rect x="68" y="47" width="33" height="7" fill="#007D76" rx="0"/>
+<text x="118" y="58" font-size="20" fill="#007D76" font-weight="700" text-anchor="start" letter-spacing="1.7">FIGURE 07</text>
+<line x1="265" y1="40" x2="265" y2="62" stroke="#B9C8D0" stroke-width="2" stroke-dasharray="none"/>
+<text x="288" y="58" font-size="20" fill="#4C6275" font-weight="700" text-anchor="start" letter-spacing="1.5">CACHE-AWARE</text>
+<text x="1532" y="58" font-size="19" fill="#4C6275" font-weight="700" text-anchor="end" letter-spacing="1.1">OBJDUMP   /   GCC 13.3.0</text>
+<text x="66" y="130" font-size="49" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">GCC -O2 与 -O3 的向量化对比</text>
+<text x="69" y="180" font-size="24" fill="#4C6275" font-weight="400" text-anchor="start" letter-spacing="0">同一份源码使用 GCC 13.3.0 编译，再检查 objdump 反汇编和 GCC 向量化报告。</text>
+<line x1="68" y1="215" x2="1532" y2="215" stroke="#BFCFD7" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="68" y="271" font-size="32" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">静态指令数与编译器报告</text>
+<text x="1020" y="271" font-size="32" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">内层循环如何访问数据？</text>
+<line x1="977" y1="246" x2="977" y2="705" stroke="#DCE5EB" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="68" y="310" width="870" height="55" fill="#122B42" rx="0"/>
+<text x="88" y="346" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="start" letter-spacing="0">统计项</text>
+<text x="788" y="346" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="end" letter-spacing="0">-O2</text>
+<text x="911" y="346" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="end" letter-spacing="0">-O3</text>
+<rect x="68" y="365" width="870" height="64" fill="#E0F1EE" rx="0"/>
+<text x="88" y="406" font-size="24" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">Deriche · kernel_deriche 的 packed SSE 指令</text>
+<text x="788" y="406" font-size="26" fill="#18334B" font-weight="700" text-anchor="end" letter-spacing="0">124</text>
+<text x="911" y="406" font-size="26" fill="#007D76" font-weight="700" text-anchor="end" letter-spacing="0">699</text>
+<rect x="68" y="431" width="870" height="64" fill="#F0F5F8" rx="0"/>
+<text x="88" y="472" font-size="24" fill="#122B42" font-weight="400" text-anchor="start" letter-spacing="0">Perflab · Rotate / Smooth 的 packed SSE 指令</text>
+<text x="788" y="472" font-size="26" fill="#18334B" font-weight="400" text-anchor="end" letter-spacing="0">0</text>
+<text x="911" y="472" font-size="26" fill="#18334B" font-weight="400" text-anchor="end" letter-spacing="0">0</text>
+<rect x="68" y="497" width="870" height="64" fill="#F7FAFB" rx="0"/>
+<text x="88" y="538" font-size="24" fill="#122B42" font-weight="400" text-anchor="start" letter-spacing="0">Deriche · GCC 向量化相关报告¹</text>
+<text x="788" y="538" font-size="26" fill="#18334B" font-weight="400" text-anchor="end" letter-spacing="0">4</text>
+<text x="911" y="538" font-size="26" fill="#18334B" font-weight="400" text-anchor="end" letter-spacing="0">15</text>
+<rect x="68" y="563" width="870" height="64" fill="#F0F5F8" rx="0"/>
+<text x="88" y="604" font-size="24" fill="#122B42" font-weight="400" text-anchor="start" letter-spacing="0">Perflab · GCC 向量化相关报告</text>
+<text x="788" y="604" font-size="26" fill="#18334B" font-weight="400" text-anchor="end" letter-spacing="0">0</text>
+<text x="911" y="604" font-size="26" fill="#18334B" font-weight="400" text-anchor="end" letter-spacing="0">0</text>
+<text x="68" y="681" font-size="20" fill="#4C6275" font-weight="400" text-anchor="start" letter-spacing="0">¹ 去重后的报告包含 loop versioning，以及 kernel_deriche 以外的代码。</text>
+<text x="1020" y="351" font-size="36" fill="#007D76" font-weight="700" text-anchor="start" letter-spacing="0">16 B 向量可装 4 个 float</text>
+<rect x="1020" y="389" width="110" height="57" fill="#E0F1EE" rx="5"/>
+<text x="1075" y="426" font-size="22" fill="#007D76" font-weight="700" text-anchor="middle" letter-spacing="0">float 1</text>
+<rect x="1146" y="389" width="110" height="57" fill="#E0F1EE" rx="5"/>
+<text x="1201" y="426" font-size="22" fill="#007D76" font-weight="700" text-anchor="middle" letter-spacing="0">float 2</text>
+<rect x="1272" y="389" width="110" height="57" fill="#E0F1EE" rx="5"/>
+<text x="1327" y="426" font-size="22" fill="#007D76" font-weight="700" text-anchor="middle" letter-spacing="0">float 3</text>
+<rect x="1398" y="389" width="110" height="57" fill="#E0F1EE" rx="5"/>
+<text x="1453" y="426" font-size="22" fill="#007D76" font-weight="700" text-anchor="middle" letter-spacing="0">float 4</text>
+<text x="1020" y="502" font-size="21" fill="#18334B" font-weight="400" text-anchor="start" letter-spacing="0">-O3 对 Deriche 的列分组内层循环做了向量化。</text>
+<text x="1020" y="544" font-size="21" fill="#18334B" font-weight="400" text-anchor="start" letter-spacing="0">一条向量 load / store 可传输 4 个相邻 float。</text>
+<text x="1020" y="603" font-size="21" fill="#18334B" font-weight="400" text-anchor="start" letter-spacing="0">Cache line 仍为 64 B，SIMD 宽度改变的是</text>
+<text x="1020" y="640" font-size="21" fill="#18334B" font-weight="400" text-anchor="start" letter-spacing="0">每条指令处理的数据量。</text>
+<line x1="68" y1="755" x2="1532" y2="755" stroke="#BFCFD7" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="68" y="790" width="6" height="68" fill="#007D76" rx="0"/>
+<text x="94" y="811" font-size="26" fill="#122B42" font-weight="700" text-anchor="start" letter-spacing="0">124 和 699 是汇编中的静态指令数。Cache Miss 和运行时间仍以 -O2 主实验为准。</text>
+<text x="94" y="854" font-size="21" fill="#4C6275" font-weight="400" text-anchor="start" letter-spacing="0">数据来源：objdump_analysis.md 与 experiments/run_objdump_analysis.sh。</text>
+</svg>
