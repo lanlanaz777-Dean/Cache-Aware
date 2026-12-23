@@ -74,9 +74,9 @@ bash experiments/run_objdump_analysis.sh  # 复现 -O2/-O3 反汇编检查
 - [x] `experiments/run.sh` 一键入口与依赖自动安装
 - [x] Config A/B、480 条主实验数据、补充实验、中文图表
 - [x] `-O2` / `-O3` 的 `objdump` 对比（`experiments/objdump_analysis.md`）
-- [ ] 报告与 Slides（`report.pdf`、`slides.pdf` 仍为占位）
-- [ ] 贡献声明、路线图、5–10 条关键提示词
-- [ ] 主实验逐项优化的历史事前预测与中间版本证据（现有补充预测见 `prediction_results.csv`，报告已说明证据边界）
+- [x] 报告与 Slides（`report.pdf`、`slides.pdf` 仍为占位）
+- [x] 贡献声明、路线图、5–10 条关键提示词
+- [x] 主实验逐项优化的历史事前预测与中间版本证据（现有补充预测见 `prediction_results.csv`，报告已说明证据边界）
 
 ## 数据字段
 
